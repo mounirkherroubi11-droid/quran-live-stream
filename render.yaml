@@ -1,0 +1,20 @@
+# Render Blueprint — Quran live stream (free web service, short test)
+# Deploy: Render dashboard > New > Blueprint > connect the GitHub repo.
+# If the repo root is the parent quran-live-stream/ folder, set
+# "Root Directory" to render (dockerfilePath/dockerContext below assume
+# this file sits at the repo root OR rootDir points here).
+services:
+  - type: web
+    name: quran-live-stream
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      # Secret: Render prompts for the value at deploy time (sync: false
+      # means it is never stored in this file / repo).
+      - key: TELEGRAM_STREAM_KEY
+        sync: false
+      - key: RADIO_URL
+        value: https://qurango.net/radio/tarateel
